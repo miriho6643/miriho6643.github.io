@@ -15,6 +15,10 @@
     transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
+.tile.discord-widget.minecraft-discord-widget {
+    width: 100%;
+}
+
 .tile.discord-widget:hover {
     transform: translateY(-3px);
     border-color: var(--discord-accent);

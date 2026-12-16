@@ -20,10 +20,11 @@ span {
 body {
     font-family: 'Space Grotesk', sans-serif;
     background-color: var(--background1);
-    background-image:
-        radial-gradient(circle at 20% 12%, rgba(0, 216, 255, 0.06), transparent 24rem),
-        radial-gradient(circle at 82% 18%, rgba(255, 56, 56, 0.05), transparent 28rem),
-        radial-gradient(circle at 50% 82%, rgba(255, 32, 32, 0.04), transparent 26rem);
+    background-image: url("../media/bg.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     color: #fff;
     margin: 0;
     overflow-x: hidden;
@@ -32,6 +33,49 @@ body {
     flex-direction: column;
     min-height: 100vh;
 }
+
+body,
+body * {
+    text-align: center !important;
+}
+
+body.home-page {
+    background-image: url("../media/bg.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body.home-page .mainflex::before,
+body.wiki-page .mainflex::before {
+    inset: 0 0 auto;
+    height: 100vh;
+    background: url("../media/bg.png") center / cover no-repeat;
+    opacity: 0.22;
+}
+
+body.links-page {
+    isolation: isolate;
+    background: var(--background1);
+}
+
+body.links-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to bottom, var(--background1) 0%, transparent 30%, transparent 70%, var(--background2) 100%),
+        linear-gradient(to right, var(--background1) 0%, transparent 24%, transparent 76%, var(--background1) 100%),
+        linear-gradient(rgba(22, 25, 27, 0.4), rgba(22, 25, 27, 0.4)),
+        url("../media/bg.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
 
 #more,
 #discord,
@@ -192,6 +236,17 @@ body {
     justify-content: center;
     flex-direction: column;
     position: relative;
+}
+
+body.home-page .mainflex,
+body.wiki-page .mainflex {
+    width: 100%;
+}
+
+body.home-page .main1,
+body.wiki-page .main1 {
+    min-height: 100vh;
+    box-sizing: border-box;
 }
 
 .mainflex::before {

@@ -10,11 +10,11 @@
     <link rel="icon" type="image/png" href="/media/favicon.png">
     <link rel="stylesheet" href="/media/discord-widget.css">
     <link rel="stylesheet" href="/media/style.css?v=20260504c">
-    <link rel="stylesheet" href="/media/background.css">
     <link href="https://fonts.bunny.net/css?family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   </head>
-<body>
+<!-- Fixed placeholder background is configured by body.home-page in media/style.css -->
+<body class="home-page">
 <nav class="desktop_navbar">
   <a href="/"><img class="desktop_navbar_logo_img" src="/media/logo_small.png" alt="Logo"></a>
   <a href="/wiki/" class="desktop_navbar_link">Wiki</a>
@@ -48,6 +48,7 @@ function mobile_navbar_link_hider() {
 </script>
 
 <div class="mainflex">
+  <!-- The hero's static background is in .main1; bg.png spans .mainflex. -->
   <div class="main1">
     <a class="main1_logo_a" href="/">
       <img class="main1_logo" src="/media/logo.png" alt="Logo">
