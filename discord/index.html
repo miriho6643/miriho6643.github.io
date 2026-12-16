@@ -1,16 +1,43 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta http-equiv="refresh" content="0; url=https://discord.gg/kFsCH9nmKF?utm_source=miriho6643web">
-
-    <title>Weiterleitung...</title>
+    <title>Weiterleitung zu Discord</title>
 </head>
 <body>
-    <p>Du wirst weitergeleitet...</p>
-    <p>Falls nichts passiert, <a href="https://discord.gg/kFsCH9nmKF?utm_source=miriho6643web">klicke hier</a>.</p>
+    <h2>Weiterleitung zu Discord ...</h2>
+    <p id="status">Einladung wird abgerufen.</p>
+
+    <script>
+        const INVITE_API = "http://DEINE-DOMAIN:57/";
+
+        async function redirectToDiscord() {
+            const status = document.getElementById("status");
+
+            try {
+                const response = await fetch(INVITE_API);
+
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status);
+                }
+
+                const inviteURL = (await response.text()).trim();
+
+                if (!inviteURL.startsWith("https://discord.gg/")) {
+                    throw new Error("Ungültige Discord-Einladung");
+                }
+
+                status.textContent = "Du wirst weitergeleitet ...";
+                window.location.replace(inviteURL);
+
+            } catch (error) {
+                status.textContent = "Einladung konnte nicht abgerufen werden.";
+                console.error(error);
+            }
+        }
+
+        redirectToDiscord();
+    </script>
 </body>
 </html>
