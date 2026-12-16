@@ -9,22 +9,64 @@
     <h2>Weiterleitung zu Discord ...</h2>
     <p id="status">Einladung wird abgerufen.</p>
 
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
     <script>
-        const INVITE_API = "http://DEINE-DOMAIN:57/";
+        const INVITE_CONFIG_PATH = "/config/ip.yml";
+
+        async function loadInviteConfig() {
+            const response = await fetch(INVITE_CONFIG_PATH, { cache: "no-store" });
+            if (!response.ok) {
+                throw new Error("Konfiguration konnte nicht geladen werden: HTTP " + response.status);
+            }
+            if (!window.jsyaml) {
+                throw new Error("YAML-Parser konnte nicht geladen werden");
+            }
+
+            const config = window.jsyaml.load(await response.text());
+            const inviteConfig = config && config.discord_invite;
+            if (!inviteConfig || typeof inviteConfig !== "object") {
+                throw new Error("discord_invite fehlt in config/ip.yml");
+            }
+
+            const protocol = String(inviteConfig.protocol || "").trim().toLowerCase();
+            const host = String(inviteConfig.host || "").trim();
+            const port = Number(inviteConfig.port);
+            const endpoint = String(inviteConfig.endpoint || "").trim();
+            if (!["http", "https"].includes(protocol) || !host ||
+                !Number.isInteger(port) || port < 1 || port > 65535 ||
+                !endpoint.startsWith("/") || endpoint.startsWith("//") ||
+                endpoint.includes("?") || endpoint.includes("#")) {
+                throw new Error("Ungültige Discord-API-Konfiguration in config/ip.yml");
+            }
+            if (window.location.protocol === "https:" && protocol !== "https") {
+                throw new Error("Eine HTTPS-Seite kann die Discord-API nicht über HTTP abrufen");
+            }
+
+            const origin = new URL(protocol + "://" + host + ":" + port);
+            if (origin.hostname !== host.toLowerCase() || origin.username || origin.password) {
+                throw new Error("Ungültiger API-Hostname in config/ip.yml");
+            }
+            const apiUrl = new URL(endpoint, origin);
+            if (apiUrl.origin !== origin.origin) {
+                throw new Error("Ungültiger API-Endpunkt in config/ip.yml");
+            }
+            return apiUrl;
+        }
 
         async function redirectToDiscord() {
             const status = document.getElementById("status");
 
             try {
-                const response = await fetch(INVITE_API);
+                const apiUrl = await loadInviteConfig();
+                const response = await fetch(apiUrl, { cache: "no-store" });
 
                 if (!response.ok) {
                     throw new Error("HTTP " + response.status);
                 }
 
                 const inviteURL = (await response.text()).trim();
-
-                if (!inviteURL.startsWith("https://discord.gg/")) {
+                const invite = new URL(inviteURL);
+                if (invite.protocol !== "https:" || invite.hostname !== "discord.gg" || !invite.pathname.slice(1)) {
                     throw new Error("Ungültige Discord-Einladung");
                 }
 
@@ -32,7 +74,7 @@
                 window.location.replace(inviteURL);
 
             } catch (error) {
-                status.textContent = "Einladung konnte nicht abgerufen werden.";
+                status.textContent = "Einladung konnte nicht abgerufen werden. Bitte später erneut versuchen.";
                 console.error(error);
             }
         }

@@ -13,3 +13,13 @@ domain: ""
 
 #site.js
 backend: "localhost"
+
+discord_invite:
+  protocol: "https"
+  host: ""
+  port: 443
+  endpoint: "/"
+  listen_host: "0.0.0.0"
+  listen_port: 57
+  allowed_origins:
+    - "https://miriho6643.github.io"

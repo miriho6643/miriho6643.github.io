@@ -93,6 +93,32 @@ fixed_ip: ""
 domain: ""
 ```
 
+### 🔗 Discord invite redirect (`config/ip.yml`)
+
+The Discord redirect page and the bot's invite server both read the `discord_invite`
+section below. The bot downloads this public YAML from `WEBSITE_URL` in its
+`vars.py`; it does not keep a second copy of the connection settings. Keep
+credentials and other private values out of this file.
+
+```yml
+discord_invite:
+  protocol: "https"
+  host: "" # Public backend hostname, without scheme or port
+  port: 443
+  endpoint: "/"
+  listen_host: "0.0.0.0"
+  listen_port: 57
+  allowed_origins:
+    - "https://miriho6643.github.io"
+```
+
+GitHub Pages is HTTPS, so the public `protocol` must be `https` for visitors.
+The bot's internal listener can use a separate port, with a reverse proxy
+forwarding the public HTTPS endpoint to `listen_host` and `listen_port`. Until a
+public hostname, HTTPS proxy, and network forwarding are configured, the redirect
+page reports an error instead of attempting a mixed-content HTTP request. If the
+website uses another domain, add its exact origin to `allowed_origins`.
+
 ### 📅 Wiki-Events (`wiki/events.yml`)
 
 Wichtig: Der Loader erwartet **`datetime`** pro Event.
