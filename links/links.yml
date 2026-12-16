@@ -68,9 +68,9 @@
   subtitle: "Hier findest du mich online."
   url: "https://patreon.com/miriho6643?utm_source=miriho6643web"
   icon: "patreon.svg"
-  accentColor: "#FFFFFF"
+  accentColor: "#f96854"
   cardBackground: "var(--background2)"
-  titleColor: "#ffffff"
+  titleColor: "#fffff"
   subtitleColor: "#d6d6d6"
   iconRadius: 0
   order: 6
@@ -83,7 +83,7 @@
   icon: "paypal.svg"
   accentColor: "#0044FF"
   cardBackground: "var(--background2)"
-  titleColor: "#ffffff"
+  titleColor: "#fffff"
   subtitleColor: "#d6d6d6"
   iconRadius: 0
   order: 7
