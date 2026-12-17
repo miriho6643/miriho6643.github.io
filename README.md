@@ -95,6 +95,8 @@ domain: ""
 
 ### 🔗 Discord invite redirect (`config/ip.yml`)
 
+Siehe [Discord Bots](https://github.com/miriho6643/Discord-bots) für mehr Informationen
+
 The Discord redirect page and the bot's invite server both read the `discord_invite`
 section below. The bot downloads this public YAML from `WEBSITE_URL` in its
 `vars.py`; it does not keep a second copy of the connection settings. Keep
