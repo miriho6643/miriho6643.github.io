@@ -1,20 +1,21 @@
-# 🌐 Miriho6643 Website
+# 🌐 Miriho6643-Website
 
-Willkommen im Repository der offiziellen Website von **Miriho6643**.  
-Dieses Projekt ist eine statische Website (GitHub Pages geeignet), die Inhalte dynamisch aus **YAML-Konfigurationen** rendert.
+Willkommen im Repository der offiziellen Website von **Miriho6643**.
 
-## ✨ Highlights
+Dieses Projekt ist eine statische Website (geeignet für GitHub Pages), deren Inhalte dynamisch aus **YAML-Konfigurationsdateien** geladen und dargestellt werden.
 
-- 🧩 **YAML-driven Content** statt harter HTML-Duplikate
+## ✨ Funktionen
+
+- 🧩 **YAML-gesteuerte Inhalte** statt mehrfach vorhandener HTML-Inhalte
 - 👥 **Dynamische Team- und Profilseiten** über `userpages/users.yml`
-- 🗂️ **Gruppenseiten** für z. B. Helper/Azubis über einen gemeinsamen Renderer
-- 🔗 **Konfigurierbare Links-Seite** mit sortierbaren Einträgen
-- 📡 **Flexible Server-IP-Ausgabe** per `config/ip.yml`:
-- `json` (Remote JSON-Quelle)
-- `fixed` (fester Wert)
-- `domain` (feste Domain)
-- 📅 **Wiki-Events aus YAML** (`wiki/events.yml`)
-- 🎨 Einheitliches Styling + Discord-Widget Integration
+- 🗂️ **Gruppenseiten** für beispielsweise Helfer und Lehrlinge über einen gemeinsamen Darsteller
+- 🔗 **Konfigurierbare Linkseite** mit sortierbaren Einträgen
+- 📡 **Flexible Ausgabe der Serveradresse** über `config/ip.yml`:
+  - `json` – Abruf aus einer externen JSON-Quelle
+  - `fixed` – festgelegte Adresse
+  - `domain` – festgelegte Domain
+- 📅 **Wiki-Veranstaltungen aus YAML** über `wiki/events.yml`
+- 🎨 Einheitliches Design und Discord-Widget-Integration
 
 ## 🏗️ Projektstruktur
 
@@ -22,45 +23,47 @@ Dieses Projekt ist eine statische Website (GitHub Pages geeignet), die Inhalte d
 .
 ├─ index.html                  # Startseite
 ├─ links/
-│  ├─ index.html               # Links-Landingpage
-│  ├─ links.js                 # Renderer für links.yml
-│  └─ links.yml                # Link-Konfiguration
-├─minecraft/
-│  └─ index.html               # Minecraft Seite (alte Startseite)
+│  ├─ index.html               # Linkübersicht
+│  ├─ links.js                 # Darsteller für links.yml
+│  └─ links.yml                # Linkkonfiguration
+├─ minecraft/
+│  └─ index.html               # Minecraft-Seite (ehemalige Startseite)
 ├─ userpages/
-│  ├─ index.html               # Übersicht + Profilansicht (?user=...)
-│  ├─ users.js                 # Team/Profil-Renderer
-│  ├─ group.js                 # Gruppenseiten-Renderer
-│  ├─ users.yml                # Zentrale User-/Gruppenkonfiguration
+│  ├─ index.html               # Übersicht und Profilansicht (?user=...)
+│  ├─ users.js                 # Team- und Profildarsteller
+│  ├─ group.js                 # Darsteller für Gruppenseiten
+│  ├─ users.yml                # Zentrale Benutzer- und Gruppenkonfiguration
 │  ├─ helper/index.html        # Gruppenseite (data-group-id="helper")
 │  └─ azubis/index.html        # Gruppenseite (data-group-id="azubis")
 ├─ wiki/
-│  ├─ index.html               # Wiki-Seite inkl. Events-Section
-│  └─ events.yml               # Event-Daten
+│  ├─ index.html               # Wiki-Seite inklusive Veranstaltungsbereich
+│  └─ events.yml               # Veranstaltungsdaten
 ├─ config/
-│  └─ ip.yml                   # IP-Quellenkonfiguration
+│  └─ ip.yml                   # Konfiguration der Adressquellen
 └─ media/
-   ├─ style.css
-   ├─ discord-widget.css
-   └─ discord-widget.js
+   ├─ style.css                # Allgemeine Gestaltung
+   ├─ discord-widget.css       # Gestaltung des Discord-Widgets
+   └─ discord-widget.js        # Discord-Widget
 ```
 
 ## ⚙️ Konfiguration
 
-### 👥 Team & Profile (`userpages/users.yml`)
+### 👥 Team und Profile (`userpages/users.yml`)
 
-- `team_groups`: Definiert Gruppenkarten (Helper/Azubis etc.)
-- `members`: Definiert Mitglieder inkl. Sichtbarkeit, Reihenfolge und Profil-Links
-- `order`: Sortierung aufsteigend
-- `enabled`: Sichtbarkeit in Listen
-- `profile_enabled`: Profilseite aktiv/inaktiv
+Die Datei `users.yml` enthält die zentrale Konfiguration für Benutzer und Gruppen.
+
+- `team_groups`: Definiert Gruppenkarten, beispielsweise für Helfer und Lehrlinge.
+- `members`: Definiert Mitglieder einschließlich Sichtbarkeit, Sortierung und Profilverknüpfungen.
+- `order`: Legt die Anzeigereihenfolge fest (aufsteigend).
+- `enabled`: Aktiviert oder deaktiviert die Anzeige in Listen.
+- `profile_enabled`: Aktiviert oder deaktiviert die jeweilige Profilseite.
 
 Beispiel:
 
 ```yml
 team_groups:
   - id: "helper"
-    title: "Helper Team"
+    title: "Helferteam"
     order: 1
     enabled: true
 
@@ -73,13 +76,15 @@ members:
     profile_enabled: true
 ```
 
-### 📡 Server-IP / Domain (`config/ip.yml`)
+### 📡 Serveradresse und Domain (`config/ip.yml`)
 
-Mit `ip_source` steuerst du, woher die angezeigte Serveradresse kommt:
+Mit `ip_source` wird festgelegt, aus welcher Quelle die angezeigte Serveradresse geladen wird.
 
-- `json`: lädt von `json_url` und nimmt Feld `json_field`
-- `fixed`: nutzt `fixed_ip`
-- `domain`: nutzt `domain`
+Verfügbare Einstellungen:
+
+- `json`: Lädt die Adresse aus einer externen JSON-Datei. Die Felder `json_url` und `json_field` bestimmen die Quelle und das auszulesende Datenfeld.
+- `fixed`: Verwendet eine fest eingetragene Adresse aus `fixed_ip`.
+- `domain`: Verwendet eine fest eingetragene Domain aus `domain`.
 
 Beispiel:
 
@@ -93,19 +98,22 @@ fixed_ip: ""
 domain: ""
 ```
 
-### 🔗 Discord invite redirect (`config/ip.yml`)
+### 🔗 Discord-Einladungsweiterleitung (`config/ip.yml`)
 
-Siehe [Discord Bots](https://github.com/miriho6643/Discord-bots) für mehr Informationen
+Weitere Informationen dazu findest du im Repository [Discord Bots](https://github.com/miriho6643/Discord-bots).
 
-The Discord redirect page and the bot's invite server both read the `discord_invite`
-section below. The bot downloads this public YAML from `WEBSITE_URL` in its
-`vars.py`; it does not keep a second copy of the connection settings. Keep
-credentials and other private values out of this file.
+Sowohl die Weiterleitungsseite der Website als auch der Einladungsserver des Bots verwenden den Abschnitt `discord_invite` aus derselben YAML-Datei.
+
+Der Bot lädt diese öffentlich zugängliche YAML-Datei über `WEBSITE_URL` in seiner `vars.py` herunter. Dadurch müssen die Verbindungseinstellungen nicht an mehreren Stellen separat gepflegt werden.
+
+**Wichtig:** Zugangsdaten und andere private Informationen dürfen nicht in dieser öffentlich zugänglichen Datei gespeichert werden.
+
+Beispiel:
 
 ```yml
 discord_invite:
   protocol: "https"
-  host: "" # Public backend hostname, without scheme or port
+  host: "" # Öffentlicher Hostname des Backends ohne Protokoll und Port
   port: 443
   endpoint: "/"
   listen_host: "0.0.0.0"
@@ -114,74 +122,87 @@ discord_invite:
     - "https://miriho6643.github.io"
 ```
 
-GitHub Pages is HTTPS, so the public `protocol` must be `https` for visitors.
-The bot's internal listener can use a separate port, with a reverse proxy
-forwarding the public HTTPS endpoint to `listen_host` and `listen_port`. Until a
-public hostname, HTTPS proxy, and network forwarding are configured, the redirect
-page reports an error instead of attempting a mixed-content HTTP request. If the
-website uses another domain, add its exact origin to `allowed_origins`.
+GitHub Pages verwendet HTTPS. Deshalb muss für öffentliche Besucher `protocol: "https"` eingestellt sein.
 
-### 📅 Wiki-Events (`wiki/events.yml`)
+Der interne Listener des Bots kann einen separaten Port verwenden. Ein Reverse-Proxy kann die öffentliche HTTPS-Verbindung anschließend an `listen_host` und `listen_port` weiterleiten.
 
-Wichtig: Der Loader erwartet **`datetime`** pro Event.
+Solange noch kein öffentlicher Hostname, HTTPS-Reverse-Proxy und entsprechende Netzwerkweiterleitung eingerichtet sind, zeigt die Weiterleitungsseite eine Fehlermeldung an, anstatt eine unsichere HTTP-Verbindung (Mixed Content) zu versuchen.
+
+Wenn die Website unter einer weiteren Domain erreichbar ist, muss deren exakter Ursprung ebenfalls in `allowed_origins` eingetragen werden.
+
+### 📅 Wiki-Veranstaltungen (`wiki/events.yml`)
+
+**Wichtig:** Jeder Veranstaltungseintrag muss das Feld `datetime` enthalten. Dieses wird vom Datenlader benötigt.
+
+Beispiel:
 
 ```yml
 events:
-  - title: "Community Event"
+  - title: "Community-Veranstaltung"
     description: "Treffen auf dem Server."
     datetime: "2026-03-15T19:00:00"
 ```
 
 ## 🧪 Lokal starten
 
-Da `fetch()` verwendet wird, die Seite nicht direkt per Datei öffnen (`file://`), sondern über einen lokalen Webserver starten.
+Da die Website die JavaScript-Funktion `fetch()` verwendet, kann sie nicht direkt über eine lokale Datei (`file://`) geöffnet werden.
 
-### Option A: VS Code Live Server
+Stattdessen muss ein lokaler Webserver verwendet werden.
 
-- Extension installieren: **Live Server**
-- Rechtsklick auf `index.html` -> **Open with Live Server**
+### Möglichkeit A: VS Code Live Server
 
-### Option B: Python
+1. Die Erweiterung **Live Server** installieren.
+2. Rechtsklick auf `index.html`.
+3. **Open with Live Server** auswählen.
+
+### Möglichkeit B: Python
+
+Im Hauptverzeichnis des Projekts folgenden Befehl ausführen:
 
 ```bash
 python -m http.server 8080
 ```
 
-Dann im Browser öffnen:
+Anschließend die Website im Browser öffnen:
 
 ```text
 http://localhost:8080
 ```
 
-## 🚀 Deployment
+## 🚀 Veröffentlichung
 
-Das Projekt ist für **GitHub Pages** geeignet.
+Das Projekt ist für GitHub Pages ausgelegt.
 
-1. Branch pushen
-2. In GitHub: `Settings -> Pages`
-3. Source auf Branch + Root setzen
-4. Speichern und Deployment abwarten
+1. Den gewünschten Branch in das GitHub-Repository übertragen.
+2. In GitHub die Repository-Einstellungen (`Settings`) öffnen.
+3. Den Bereich `Pages` auswählen.
+4. Als Veröffentlichungsquelle `Deploy from a branch` einstellen.
+5. Den gewünschten Branch und als Verzeichnis `/ (root)` auswählen.
+6. Speichern und warten, bis die Veröffentlichung abgeschlossen ist.
 
 ## 🛠️ Verwendete Technologien
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- jQuery (bestehender Bestand)
-- js-yaml
-- Font Awesome
+- HTML5 – Struktur der Website
+- CSS3 – Gestaltung und Layout
+- JavaScript – Dynamische Inhalte und Funktionen
+- jQuery – Bestehende JavaScript-Bibliothek
+- js-yaml – Einlesen und Verarbeiten von YAML-Dateien
+- Font Awesome – Symbole und grafische Elemente
 
 ## 📌 Hinweise
 
-- Achte auf konsistente Datei-Codierung (**UTF-8**) für Umlaute.
-- `order`-Werte sind reine Sortierwerte (kein Rang-System).
-- Bei `ip_source: "json"` muss die JSON-URL öffentlich erreichbar sein.
+- Auf eine einheitliche Dateikodierung (**UTF-8**) achten, damit Umlaute und Sonderzeichen korrekt dargestellt werden.
+- `order` dient ausschließlich der Sortierung und stellt kein Rangsystem dar.
+- Bei `ip_source: "json"` muss die angegebene JSON-Adresse öffentlich erreichbar sein.
+- Änderungen an zentralen YAML-Dateien können sich auf mehrere Bereiche der Website auswirken.
+- Private Zugangsdaten dürfen niemals in öffentlich zugänglichen Konfigurationsdateien gespeichert werden.
 
 ## 🤝 Mitwirken
 
-Pull Requests sind willkommen.  
-Bei größeren Änderungen bitte zuerst ein kurzes Issue/Discussion erstellen, damit Struktur und Stil konsistent bleiben.
+Beiträge und Verbesserungsvorschläge sind willkommen.
+
+Bei größeren Änderungen sollte zunächst ein kurzes Issue oder eine Diskussion erstellt werden, damit die Projektstruktur und der bestehende Programmierstil einheitlich bleiben.
 
 ## 📄 Lizenz
 
-All rights reserved.
+Alle Rechte vorbehalten (All rights reserved).
